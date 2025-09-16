@@ -1,0 +1,49 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <!-- Font Awesome CDN for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    <link rel="stylesheet" href="pstyle.css" />
+    <link rel="stylesheet" href="styles/header.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <i class="fas fa-globe"></i>
+        <p class="logo-text"><span class="logo-text-span">Country</span>.io</p>
+      </div>
+
+      <div class="search-bar-container">
+        <div class="inline-search-bar">
+          <input
+            type="text"
+            class="search"
+            placeholder="Search for any country"
+          />
+          <button type="button" class="search-btn">Ara</button>
+        </div>
+      </div>
+
+      <div class="support">
+        <button type="button" class="support-btn">
+          <i class="fas fa-heart"></i> Support Us
+        </button>
+      </div>
+    </header>
+    <main class="hero">
+      <div class="countries"></div>
+      <div class="adjance">
+        <h1 class="adjanceH1">Adjacance countries</h1>
+        <div class="adjacentCountries"></div>
+      </div>
+    </main>
+    <script src="pindex.js"></script>
+    <script src="header.js"></script>
+  </body>
+</html>
