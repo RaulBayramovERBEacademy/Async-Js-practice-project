@@ -15,6 +15,10 @@ body {
   background-position: center 80px;
   background-repeat: repeat-x;
   background-size: auto; /* lazım olsa: cover, contain */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* viewport-un hündürlüyü qədər */
+  position: relative;
 }
 
 header + * {
@@ -34,6 +38,10 @@ body::before {
   filter: grayscale(1) contrast(1.1);
   pointer-events: none;
   z-index: 0;
+}
+
+main {
+  flex: 1;
 }
 /* Container for country cards */
 .countries,
@@ -83,6 +91,7 @@ body::before {
   color: #2c3e50;
   margin-bottom: 1rem;
   display: none;
+  text-align: center;
 }
 /* Inline search bar */
 

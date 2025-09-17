@@ -236,3 +236,20 @@ document.addEventListener("DOMContentLoaded", function () {
     .querySelector(".search-btn")
     .addEventListener("click", () => displayCountries(".countries"));
 });
+// console.log("deneme");
+// setTimeout(function () {
+//   console.log("Set time out");
+// });
+// fetch("https://restcountries.com/v3.1/name/usa")
+//   .then(function (data) {
+//     console.log("first  then");
+//     return data.json();
+//   })
+//   .then((data) => {
+//     console.log(data);
+//   });
+// func();
+// console.log("bitdi");
+// function func() {
+//   console.log("func");
+// }
