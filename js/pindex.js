@@ -142,16 +142,13 @@
 // });
 
 document.addEventListener("DOMContentLoaded", function () {
-  function makeXhrRequest(value, type = "name") {
-    let promise = fetch(
+  async function makeXhrRequest(value, type = "name") {
+    let response = await fetch(
       type === "name"
         ? `https://restcountries.com/v3.1/name/${value}`
         : `https://restcountries.com/v3.1/alpha/${value}`
-    ).then((response) => {
-      errorHandler(response);
-      return response.json();
-    });
-    return promise;
+    );
+    return await response.json();
   }
 
   function generateHTML(div, country) {
@@ -182,34 +179,29 @@ document.addEventListener("DOMContentLoaded", function () {
     console.log(country);
   }
 
-  function displayCountries(div) {
+  async function displayCountries(div) {
     let value = document.querySelector(".search").value;
-    makeXhrRequest(value)
-      .then((response) => {
-        generateHTML(div, response[0]);
-        return { div: ".adjacentCountries", country: response[0] };
-      })
-      .then(({ div, country }) => {
-        if (country.borders) {
-          document.querySelector(div).innerHTML = "";
-          let borderCountries = country.borders.map((border) => {
-            return makeXhrRequest(border, "alpha");
-          });
-          return Promise.all(borderCountries);
-        } else {
-          throw new Error("No adjacent countries");
-        }
-      })
-      .then((borderCountries) => {
-        document.querySelector(".adjanceH1").style.display = "block";
-        borderCountries.forEach((countryData) => {
-          generateHTML(".adjacentCountries", countryData[0]);
-        });
-      })
-      .catch((error) => {
-        console.log(error);
-        document.querySelector(".adjacentCountries").innerHTML = error.message;
-      });
+    let countryResponse = await makeXhrRequest(value);
+    generateHTML(div, countryResponse[0]);
+    let { borderDiv, country } = {
+      borderDiv: ".adjacentCountries",
+      country: countryResponse[0],
+    };
+    let borderCountries;
+    if (country.borders) {
+      document.querySelector(borderDiv).innerHTML = "";
+      borderCountries = await Promise.all(
+        country.borders.map((border) => {
+          return makeXhrRequest(border, "alpha");
+        })
+      );
+    } else {
+      throw new Error("No adjacent countries");
+    }
+    document.querySelector(".adjanceH1").style.display = "block";
+    borderCountries.forEach((countryData) => {
+      generateHTML(borderDiv, countryData[0]);
+    });
   }
 
   function errorHandler(response) {
