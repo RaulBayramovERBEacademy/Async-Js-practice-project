@@ -40,10 +40,10 @@ document.addEventListener("DOMContentLoaded", function () {
     console.log(country);
   }
 
-  async function displayCountries(div) {
+  async function displayCountries(div, testValue) {
     try {
       let value = document.querySelector(".search").value;
-      let countryResponse = await makeRequest(value);
+      let countryResponse = await makeRequest(value ? value : testValue);
       generateHTML(div, countryResponse[0]);
       let { borderDiv, country } = {
         borderDiv: ".adjacentCountries",
@@ -66,6 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     } catch (err) {
       errorHandler(err);
+      throw err;
     }
   }
 
@@ -80,4 +81,18 @@ document.addEventListener("DOMContentLoaded", function () {
     .querySelector(".search-btn")
     .addEventListener("click", () => displayCountries(".countries"));
   console.log("appication ended");
+  //pre value
+  (async function () {
+    try {
+      displayCountries(".countries", "sakartvelo");
+
+      if (result.ok) {
+        console.log("aplication worked well");
+      } else {
+        throw err;
+      }
+    } catch (err) {
+      console.log("Error occured: " + err.message);
+    }
+  })();
 });
